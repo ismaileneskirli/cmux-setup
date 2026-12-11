@@ -90,29 +90,26 @@ change the Claude prompt.
 
 ## Agents row
 
-The top of the sidebar shows every agent session in an open tab, grouped by
-what it needs from you:
+The sidebar shows the number of working agents across open terminals, including active subagents reported by cmux. Click the count or a group to jump to a session. Three groups cover the other sessions.
 
-- `⏸` waiting for your input (last 48h), oldest first;
-- `✓` finished a turn (last 48h), newest first;
-- `💤` idle or waiting for more than 48h, with the memory they use, so you can
-  decide which ones to close. Nothing is closed automatically.
+- `waiting` shows sessions waiting for your input in the last 48 hours, oldest first.
+- `done` shows sessions that finished a turn in the last 48 hours, newest first.
+- `stale` shows sessions idle or waiting for more than 48 hours, with their estimated memory use.
 
-Click a group to see its agents and jump to one. ctrl+cmd+j jumps to the next
-waiting agent and ctrl+cmd+k to the next finished one; cmux's built-in
-cmd+shift+u still jumps to the latest unread notification. The same data is
-available in a terminal with `cmux-agents list`.
+Use ctrl+cmd+j to jump to the next waiting agent and ctrl+cmd+k for the next finished one.
+Use `cmux-agents list` to inspect those sessions from a terminal.
 
 Agent hibernation is on (`terminal.agentHibernation`): with more than 12 live
 agent terminals, background agents idle for 30 minutes are paused to free
 memory and resume when their tab is opened again.
 
+The focused tab supplies the latest prompt. Claude and Codex remaining limits refresh independently of terminal activity, about every two minutes. The sidebar shows each window the provider returns. A missing window is marked `n/a`, expired readings are withheld, and older readings are marked cached.
+
 ## Notes card
 
 The sidebar shows a Notes card fed by `~/.config/cmux/notes.md` (one note per
 line, blank lines ignored, first 12 lines shown). The dashboard creates the file
-with a starter line if it is missing and re-reads it every 10 seconds. cmux
-sidebars cannot edit text inline, so tap the card header to open the file in
+if it is missing and refreshes its preview when it changes. Expand Notes to read it or click Edit to open the file in
 your default editor. To keep the notes in an Obsidian vault, replace the file
 with a symlink into the vault; the card then opens the note through Obsidian's
 `obsidian://open` URI instead of a plain file URL.

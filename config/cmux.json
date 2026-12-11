@@ -62,6 +62,7 @@
     },
     "cmux.newBrowser": {
       "builtin": "cmux.newBrowser",
+      "shortcut": "cmd+t",
       "palette": false,
       "title": "New Browser Surface",
       "type": "builtin"
@@ -354,7 +355,6 @@
   "schemaVersion": 1,
   "shortcuts": {
     "bindings": {
-      "cmux.newBrowser": "cmd+t",
       "newSurface": "cmd+t"
     },
     "when": {

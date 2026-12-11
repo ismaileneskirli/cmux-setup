@@ -14,13 +14,16 @@
     <string>__HOME__</string>
     <key>PATH</key>
     <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
-    <key>CMUX_SOCKET_PATH</key>
-    <string>__HOME__/.local/state/cmux/cmux-__UID__.sock</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>
   <key>StartInterval</key>
-  <integer>10</integer>
+  <integer>60</integer>
+  <key>WatchPaths</key>
+  <array>
+    <string>__HOME__/.config/cmux/agent-prompts.json</string>
+    <string>__HOME__/.config/cmux/notes.md</string>
+  </array>
   <key>ProcessType</key>
   <string>Background</string>
   <key>LowPriorityIO</key>
