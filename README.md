@@ -1,7 +1,9 @@
 # cmux setup
 
 Portable cmux configuration for a macOS agent-focused terminal environment.
-Tested with cmux 0.64.20.
+The latency measurements below used cmux 0.65.2 on macOS.
+
+For slow terminal interaction, stale prompts, missing quota windows, or incorrect agent counts, start with the [performance measurements and troubleshooting guide](docs/performance.md).
 
 This repository contains:
 
